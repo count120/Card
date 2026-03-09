@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Emily!</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: linear-gradient(135deg, #ffe066 0%, #ffb347 40%, #ff6b9d 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Quicksand', sans-serif;
+    overflow: hidden;
+  }
+
+  .confetti-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    opacity: 0;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0.3; }
+  }
+
+  .card {
+    position: relative;
+    z-index: 1;
+    background: rgba(255,255,255,0.92);
+    border-radius: 32px;
+    padding: 48px 56px;
+    box-shadow: 0 24px 80px rgba(255,100,100,0.25), 0 4px 16px rgba(0,0,0,0.1);
+    text-align: center;
+    max-width: 520px;
+    width: 90%;
+    backdrop-filter: blur(4px);
+  }
+
+  .title {
+    font-family: 'Pacifico', cursive;
+    font-size: 2.8rem;
+    background: linear-gradient(135deg, #ff6b9d, #ffb347);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 6px;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+  }
+
+  .subtitle {
+    font-size: 1.15rem;
+    color: #888;
+    margin-bottom: 32px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* Dog Scene */
+  .scene {
+    position: relative;
+    height: 240px;
+    margin: 0 auto 28px;
+    width: 280px;
+  }
+
+  /* Dance animation */
+  .dog-group {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: dance 0.5s ease-in-out infinite alternate;
+    transform-origin: bottom center;
+  }
+
+  @keyframes dance {
+    0% { transform: translateX(-50%) rotate(-8deg) translateY(0px); }
+    100% { transform: translateX(-50%) rotate(8deg) translateY(-14px); }
+  }
+
+  .dog-group svg {
+    width: 180px;
+    height: 200px;
+  }
+
+  /* Tail wag */
+  .tail {
+    transform-origin: 92% 58%;
+    animation: wag 0.3s ease-in-out infinite alternate;
+  }
+
+  @keyframes wag {
+    0% { transform: rotate(-30deg); }
+    100% { transform: rotate(30deg); }
+  }
+
+  /* Ear bounce */
+  .ear-left {
+    transform-origin: 42% 28%;
+    animation: ear-l 0.5s ease-in-out infinite alternate;
+  }
+  .ear-right {
+    transform-origin: 58% 28%;
+    animation: ear-r 0.5s ease-in-out infinite alternate;
+  }
+
+  @keyframes ear-l {
+    0% { transform: rotate(-10deg); }
+    100% { transform: rotate(10deg); }
+  }
+  @keyframes ear-r {
+    0% { transform: rotate(10deg); }
+    100% { transform: rotate(-10deg); }
+  }
+
+  /* Party hat bob */
+  .party-hat {
+    transform-origin: 50% 100%;
+    animation: hat-bob 0.5s ease-in-out infinite alternate;
+  }
+
+  @keyframes hat-bob {
+    0% { transform: rotate(-6deg); }
+    100% { transform: rotate(6deg); }
+  }
+
+  /* Floating hearts & stars */
+  .floatie {
+    position: absolute;
+    font-size: 1.4rem;
+    animation: float-up 2s ease-in-out infinite;
+    opacity: 0;
+  }
+
+  .floatie:nth-child(1) { left: 10%; bottom: 60%; animation-delay: 0s; }
+  .floatie:nth-child(2) { left: 75%; bottom: 50%; animation-delay: 0.4s; }
+  .floatie:nth-child(3) { left: 20%; bottom: 70%; animation-delay: 0.8s; }
+  .floatie:nth-child(4) { left: 65%; bottom: 65%; animation-delay: 1.2s; }
+  .floatie:nth-child(5) { left: 45%; bottom: 80%; animation-delay: 1.6s; }
+
+  @keyframes float-up {
+    0% { transform: translateY(0) scale(0.5); opacity: 0; }
+    30% { opacity: 1; }
+    100% { transform: translateY(-80px) scale(1.2); opacity: 0; }
+  }
+
+  .ground {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 18px;
+    background: radial-gradient(ellipse, rgba(0,0,0,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: shadow-dance 0.5s ease-in-out infinite alternate;
+  }
+
+  @keyframes shadow-dance {
+    0% { transform: translateX(-50%) scaleX(0.85); opacity: 0.6; }
+    100% { transform: translateX(-50%) scaleX(1.1); opacity: 1; }
+  }
+
+  .message {
+    font-size: 1.05rem;
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 28px;
+  }
+
+  .message strong {
+    color: #ff6b9d;
+    font-size: 1.15rem;
+  }
+
+  .paw-row {
+    font-size: 1.5rem;
+    letter-spacing: 6px;
+    animation: paw-bounce 1s ease-in-out infinite;
+  }
+
+  @keyframes paw-bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+</style>
+</head>
+<body>
+
+<div class="confetti-container" id="confetti"></div>
+
+<div class="card">
+  <div class="title">Happy Birthday!</div>
+  <div class="subtitle">✨ For Emily ✨</div>
+
+  <div class="scene">
+    <!-- Floaties -->
+    <div class="floatie">🎈</div>
+    <div class="floatie">💛</div>
+    <div class="floatie">⭐</div>
+    <div class="floatie">🎉</div>
+    <div class="floatie">💛</div>
+
+    <div class="dog-group">
+      <svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+        <!-- Body -->
+        <ellipse cx="100" cy="150" rx="52" ry="44" fill="#D4A04A"/>
+        <!-- Belly -->
+        <ellipse cx="100" cy="158" rx="30" ry="26" fill="#E8C27A"/>
+
+        <!-- Tail -->
+        <g class="tail">
+          <path d="M148 130 Q175 100 170 75 Q168 65 160 70 Q165 90 145 120 Z" fill="#D4A04A"/>
+        </g>
+
+        <!-- Back legs -->
+        <rect x="58" y="178" width="20" height="34" rx="10" fill="#C09040"/>
+        <rect x="122" y="178" width="20" height="34" rx="10" fill="#C09040"/>
+        <!-- Back paws -->
+        <ellipse cx="68" cy="214" rx="13" ry="8" fill="#B07830"/>
+        <ellipse cx="132" cy="214" rx="13" ry="8" fill="#B07830"/>
+
+        <!-- Front legs - dancing! -->
+        <rect x="72" y="170" width="18" height="30" rx="9" fill="#C09040" transform="rotate(-25 81 170)"/>
+        <rect x="110" y="170" width="18" height="30" rx="9" fill="#C09040" transform="rotate(25 119 170)"/>
+        <!-- Front paws -->
+        <ellipse cx="63" cy="196" rx="12" ry="7" fill="#B07830" transform="rotate(-25 63 196)"/>
+        <ellipse cx="137" cy="196" rx="12" ry="7" fill="#B07830" transform="rotate(25 137 196)"/>
+
+        <!-- Head -->
+        <ellipse cx="100" cy="98" rx="42" ry="38" fill="#D4A04A"/>
+
+        <!-- Ears -->
+        <g class="ear-left">
+          <ellipse cx="66" cy="90" rx="16" ry="26" fill="#B07830" transform="rotate(-15 66 90)"/>
+        </g>
+        <g class="ear-right">
+          <ellipse cx="134" cy="90" rx="16" ry="26" fill="#B07830" transform="rotate(15 134 90)"/>
+        </g>
+
+        <!-- Snout -->
+        <ellipse cx="100" cy="112" rx="22" ry="16" fill="#E8C27A"/>
+        <!-- Nose -->
+        <ellipse cx="100" cy="105" rx="10" ry="7" fill="#333"/>
+        <!-- Nostrils -->
+        <ellipse cx="96" cy="107" rx="3" ry="2" fill="#222"/>
+        <ellipse cx="104" cy="107" rx="3" ry="2" fill="#222"/>
+        <!-- Mouth -->
+        <path d="M90 114 Q100 122 110 114" fill="none" stroke="#B07830" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Tongue -->
+        <ellipse cx="100" cy="120" rx="7" ry="6" fill="#FF8FAB"/>
+
+        <!-- Eyes -->
+        <ellipse cx="85" cy="92" rx="8" ry="9" fill="#fff"/>
+        <ellipse cx="115" cy="92" rx="8" ry="9" fill="#fff"/>
+        <ellipse cx="86" cy="93" rx="5" ry="6" fill="#5C3A1E"/>
+        <ellipse cx="116" cy="93" rx="5" ry="6" fill="#5C3A1E"/>
+        <circle cx="88" cy="91" r="2" fill="#fff"/>
+        <circle cx="118" cy="91" r="2" fill="#fff"/>
+
+        <!-- Party hat -->
+        <g class="party-hat">
+          <polygon points="100,30 75,80 125,80" fill="#FF6B9D"/>
+          <polygon points="100,30 75,80 88,80" fill="#FFB347" opacity="0.5"/>
+          <rect x="75" y="78" width="50" height="7" rx="3" fill="#FFD700"/>
+          <!-- Hat star -->
+          <text x="93" y="55" font-size="18" fill="#FFD700">★</text>
+          <!-- Pom pom -->
+          <circle cx="100" cy="30" r="7" fill="#FFD700"/>
+        </g>
+
+        <!-- Eyebrows (happy) -->
+        <path d="M78 83 Q85 78 92 83" fill="none" stroke="#8B5E2A" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M108 83 Q115 78 122 83" fill="none" stroke="#8B5E2A" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="ground"></div>
+  </div>
+
+  <div class="message">
+    Wishing you the most <strong>pawsome</strong> birthday ever, Emily! 🎂<br>
+    May your day be full of belly rubs,<br>treats, and endless tail wags! 🐾
+  </div>
+
+  <div class="paw-row">🐾 🎂 🐾 🎈 🐾</div>
+</div>
+
+<script>
+  // Generate confetti
+  const colors = ['#ff6b9d','#ffb347','#ffe066','#6bcfff','#a8e6cf','#ff9ff3','#fff'];
+  const shapes = ['circle','square','triangle'];
+  const container = document.getElementById('confetti');
+
+  for (let i = 0; i < 60; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti';
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    const shape = shapes[Math.floor(Math.random() * shapes.length)];
+    const size = Math.random() * 10 + 6;
+    el.style.cssText = `
+      left: ${Math.random() * 100}%;
+      width: ${size}px;
+      height: ${size}px;
+      background: ${color};
+      border-radius: ${shape === 'circle' ? '50%' : shape === 'square' ? '2px' : '0'};
+      clip-path: ${shape === 'triangle' ? 'polygon(50% 0%, 0% 100%, 100% 100%)' : 'none'};
+      animation-duration: ${Math.random() * 3 + 2}s;
+      animation-delay: ${Math.random() * 4}s;
+    `;
+    container.appendChild(el);
+  }
+</script>
+</body>
+</html>
